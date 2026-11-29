@@ -4,7 +4,7 @@
 
 ![Soulframe 永恒花园主页](assets/img/readme-home.png)
 
-一个双语、离线可用的 Soulframe 实用工具合集。当前版本 **v0.2.0**，完成 **世界状态** 页（`#/live`：密德拉的昼夜时间、天气、泽尼斯的每日商品，以及受祝福的会面）、**淬炼大全**（`#/temper`）和 **祖灵档案库**（`#/archive`）。
+一个双语、离线可用的 Soulframe 实用工具合集。当前版本 **v0.3.0**，完成 **世界状态** 页（`#/live`：密德拉的昼夜时间、天气、泽尼斯的每日商品，以及受祝福的会面）、**淬炼大全**（`#/temper`）和 **祖灵档案库**（`#/archive`）。
 
 中文版页面名称使用 **Soulframe 永恒花园**，英文版保持 **Soulframe Eternium Garden**。
 
@@ -97,6 +97,10 @@ npm test
 ![祖灵档案库页面](assets/img/readme-archive.png)
 
 **祖灵档案库**位于 `#/archive`，检索通过 `ee-localization` 提取的完整中英本地化表：**25,281 条 Key / 英文 / 中文记录**。页面自动判断输入语言：输入中文时按「中文 → English」检索，输入英文时按「English → 中文」检索。搜索不区分大小写，支持片段和模糊子序列匹配；每条结果显示匹配到的原文、Key 路径和另一语言的译文。结果按匹配度排序，每次加载 100 条。本地化表只在首次打开页面时加载，不影响主页首屏。
+
+### 安装为应用
+
+站点是渐进式 Web 应用（PWA）。`manifest.json` 提供应用名称、主题色、快捷入口和 192/512/maskable 图标；`sw.js` 注册 Service Worker，仅预缓存小型应用外壳。**3.9 MB 的本地化表和游戏图片不会预缓存**，而是在首次使用后按需缓存。可在 GitHub Pages 或任意 HTTPS / localhost 来源通过浏览器的安装入口安装。不安装也不影响正常使用。检测到新 Service Worker 后，页面会显示「刷新 / 稍后」更新条；不会在未确认时自动刷新，注册使用 `updateViaCache: 'none'` 以便重新校验 `sw.js`。
 
 ### 自定义模块排序
 
@@ -257,4 +261,4 @@ MIT 仅覆盖源代码；Soulframe 游戏名称、数据、头像和其他游戏
 
 ## 版本
 
-当前版本 **0.2.0**。变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **0.3.0**。变更记录见 [CHANGELOG.md](CHANGELOG.md)。

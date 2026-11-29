@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 ![Soulframe Eternium Garden home page](assets/img/readme-home.png)
 
-A bilingual, offline-friendly Soulframe utility hub. Version **v0.2.0** ships the **World State** page at `#/live` (Midrath's clock, weather, Zenith's daily wares, and the Blessed Meeting), the **Temper Compendium** at `#/temper`, and the **Ancestral Archive** at `#/archive`.
+A bilingual, offline-friendly Soulframe utility hub. Version **v0.3.0** ships the **World State** page at `#/live` (Midrath's clock, weather, Zenith's daily wares, and the Blessed Meeting), the **Temper Compendium** at `#/temper`, and the **Ancestral Archive** at `#/archive`.
 
 - Live site: <https://zjm960929.github.io/soulframe-eternium-garden/>
 - Source: <https://github.com/zjm960929/soulframe-eternium-garden>
@@ -92,6 +92,10 @@ The **Temper Compendium** at `#/temper` lists all **42 current Tempers** with th
 ![Ancestral Archive page](assets/img/readme-archive.png)
 
 The **Ancestral Archive** at `#/archive` searches the complete Chinese/English localization table extracted with `ee-localization`: **25,281 key/English/Chinese entries**. It detects the input language automatically: Chinese input searches Chinese → English, and English input searches English → Chinese. Search is case-insensitive and supports fragments plus fuzzy subsequence matching; each result shows the matched source text, its key path, and the translation in the other language. Results are ranked by match quality and loaded 100 at a time. The archive data is loaded only when the page is first opened, so it does not delay the home page.
+
+### Installable app
+
+The site is a Progressive Web App. `manifest.json` provides the app name, colors, shortcuts, and 192/512/maskable icons; `sw.js` registers a service worker that precaches the small application shell. The 3.9 MB localization table and game artwork are **not** precached: they are cached on demand after first use. Install it from the browser's install control on GitHub Pages or any HTTPS/localhost origin. The site remains usable without installing it. When a new service worker is installed, an in-app banner offers **Refresh** or **Later**; the page never reloads without the user's action, and registration uses `updateViaCache: 'none'` so `sw.js` is revalidated.
 
 ### Custom module order
 
@@ -251,4 +255,4 @@ MIT covers the source code only. Soulframe game names, data, portraits, and othe
 
 ## Version
 
-Current version: **0.2.0**. See [CHANGELOG.md](CHANGELOG.md) for the release history.
+Current version: **0.3.0**. See [CHANGELOG.md](CHANGELOG.md) for the release history.

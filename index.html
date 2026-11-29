@@ -4,17 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="一个双语、离线可用的 Soulframe 实用工具合集：世界状态推算与淬炼大全。">
+  <meta name="description" content="一个双语、离线可用的 Soulframe 实用工具合集：世界状态推算、淬炼大全与祖灵档案库。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Soulframe 永恒花园">
-  <meta property="og:description" content="双语、离线可用的 Soulframe 工具：世界状态推算与淬炼大全。">
+  <meta property="og:description" content="双语、离线可用的 Soulframe 工具：世界状态推算、淬炼大全与祖灵档案库。">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Soulframe 永恒花园">
-  <meta name="twitter:description" content="双语、离线可用的 Soulframe 工具：世界状态推算与淬炼大全。">
+  <meta name="twitter:description" content="双语、离线可用的 Soulframe 工具：世界状态推算、淬炼大全与祖灵档案库。">
   <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SF Garden">
   <script>
     (function () {
       try {
@@ -33,6 +36,8 @@
   </script>
   <title>Soulframe 永恒花园</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318211b'/%3E%3Cpath d='M16 5c5 3 8 7 8 12a8 8 0 0 1-16 0c0-5 3-9 8-12Z' fill='none' stroke='%237cc9a8' stroke-width='1.6'/%3E%3Cpath d='M16 10v13M16 16l4-3M16 20l-4-3' fill='none' stroke='%237cc9a8' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/img/pwa/apple-touch-icon.png">
   <link rel="stylesheet" href="./assets/css/site.css">
 </head>
 <body>
@@ -123,11 +128,20 @@
     <p>Soulframe 永恒花园 需要 JavaScript 才能推算世界状态。 / This tool needs JavaScript to predict the world state.</p>
   </noscript>
 
+  <aside class="pwa-update" id="pwa-update" role="region" aria-labelledby="pwa-update-text" data-i18n-aria-label="pwa.region" hidden>
+    <p class="pwa-update__text" id="pwa-update-text" role="status" aria-live="polite" data-i18n="pwa.update">新版本已准备好，刷新页面以加载最新功能。</p>
+    <div class="pwa-update__actions">
+      <button type="button" class="pwa-update__refresh" id="pwa-refresh" data-i18n="pwa.refresh">刷新</button>
+      <button type="button" class="pwa-update__later" id="pwa-later" data-i18n="pwa.later">稍后</button>
+    </div>
+  </aside>
+
   <script src="./assets/data/game.js" defer></script>
   <script src="./assets/data/ui.js" defer></script>
   <script src="./assets/data/tempers.js" defer></script>
   <script src="./assets/js/core.js" defer></script>
   <script src="./assets/js/archive-search.js" defer></script>
   <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/pwa.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,54 @@
+{
+  "name": "Soulframe Eternium Garden",
+  "short_name": "SF Garden",
+  "description": "A bilingual, offline-friendly Soulframe utility hub with World State, the Temper Compendium, and the Ancestral Archive.",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1512",
+  "theme_color": "#0f1512",
+  "categories": ["utilities", "games"],
+  "icons": [
+    {
+      "src": "./assets/img/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/pwa/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "世界状态",
+      "short_name": "世界状态",
+      "url": "./#/live",
+      "icons": [{ "src": "./assets/img/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "淬炼大全",
+      "short_name": "淬炼大全",
+      "url": "./#/temper",
+      "icons": [{ "src": "./assets/img/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "祖灵档案库",
+      "short_name": "祖灵档案库",
+      "url": "./#/archive",
+      "icons": [{ "src": "./assets/img/pwa/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

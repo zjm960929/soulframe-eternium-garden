@@ -1,6 +1,6 @@
 {
   "name": "soulframe-eternium-garden",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A bilingual, offline-friendly Soulframe utility hub with a deterministic world-state predictor, a Temper compendium, and a searchable localization archive.",
   "license": "MIT",

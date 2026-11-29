@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.3.0 - 2026-11-29
+
+### Added
+
+- PWA support with `manifest.json`, 192/512/maskable icons, and an installable standalone display mode.
+- Service worker that precaches only the application shell and caches large data/artwork on demand.
+- In-app update banner with Refresh / Later actions, `updateViaCache: 'none'`, and visibility/online update checks.
+- Browser install metadata, Apple touch icon, and route shortcuts for World State, the Temper Compendium, and the Ancestral Archive.
+
 ## 0.2.0 - 2026-11-29
 
 ### Added

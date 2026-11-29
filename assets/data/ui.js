@@ -25,6 +25,11 @@
       'theme.light': '明亮',
       'theme.dark': '黑暗',
 
+      'pwa.update': '新版本已准备好，刷新页面以加载最新功能。',
+      'pwa.refresh': '刷新',
+      'pwa.later': '稍后',
+      'pwa.region': '应用更新',
+
 
       'home.searchLabel': '搜索工具',
       'home.searchClear': '清除搜索',
@@ -161,6 +166,11 @@
       'theme.auto': 'System',
       'theme.light': 'Light',
       'theme.dark': 'Dark',
+
+      'pwa.update': 'A new version is ready. Refresh to load the latest features.',
+      'pwa.refresh': 'Refresh',
+      'pwa.later': 'Later',
+      'pwa.region': 'App update',
 
 
       'home.searchLabel': 'Search tools',
