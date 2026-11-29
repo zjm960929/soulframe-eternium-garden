@@ -7,6 +7,7 @@
   var DATA = window.SFData;
   var UI = window.SF_UI;
   var TEMPERS = window.SF_TEMPERS;
+  var ARCHIVE_SEARCH = window.SF_ARCHIVE_SEARCH;
   var core = window.SFCore;
 
   var THEME_KEY = 'sf-eg-theme';
@@ -56,6 +57,7 @@
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
     compass: '<circle cx="12" cy="12" r="9"></circle><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"></path>',
     leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"></path><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"></path>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8M8 11h6"></path>',
     hammer: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-7.9Z"></path>',
     package: '<path d="m7.5 4.3 9 5.2"></path><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 11h18"></path>',
@@ -518,6 +520,9 @@
     } else if (page === 'temper') {
       title = t('temper.title') + ' · ' + brand;
       description = t('temper.lede');
+    } else if (page === 'archive') {
+      title = t('archive.title') + ' · ' + brand;
+      description = t('home.tool.archive.desc');
     } else {
       title = t('notFound.title') + ' · ' + brand;
       description = t('notFound.body');
@@ -565,6 +570,8 @@
       state.tick = page.tick;
     } else if (route.page === 'temper') {
       node = renderTemper();
+    } else if (route.page === 'archive') {
+      node = renderArchive();
     } else {
       state.route = 'notfound';
       node = renderNotFound();
@@ -613,6 +620,18 @@
       keywords: [
         '淬炼', '武器', '词条', '派系', '数值', '效果',
         'temper', 'tempers', 'weapon', 'origin', 'effect', 'stats'
+      ]
+    },
+    {
+      id: 'archive',
+      route: '#/archive',
+      icon: 'book',
+      nameKey: 'home.tool.archive.name',
+      descKey: 'home.tool.archive.desc',
+      available: true,
+      keywords: [
+        '祖灵', '档案', '本地化', '翻译', '检索', '中英', '中文', '英文', '词条', 'Key',
+        'archive', 'ancestral', 'localization', 'translation', 'search', 'key', 'zh', 'en'
       ]
     }
   ];
@@ -1415,6 +1434,270 @@
       }
     }
     return TEMPER_ART_ORDER.filter(function (key) { return found.indexOf(key) !== -1; });
+  }
+
+  var ARCHIVE_PAGE_SIZE = 100;
+
+  function renderArchive() {
+    var page = el('div', { class: 'archive-page' });
+    var direction = 'zh-en';
+    var data = null;
+    var destroyed = false;
+    var timer = null;
+    var loaderCleanup = null;
+    var total = 0;
+    var limit = ARCHIVE_PAGE_SIZE;
+    var input;
+    var clearButton;
+    var status;
+    var initial;
+    var empty;
+    var resultList;
+    var loadMore;
+
+    var header = el('header', { class: 'page-head archive-head' }, [
+      el('p', { class: 'eyebrow', text: t('archive.eyebrow') }),
+      el('h1', { text: t('archive.title') })
+    ]);
+    page.appendChild(header);
+
+    input = el('input', {
+      id: 'archive-search',
+      class: 'archive-search__input',
+      type: 'search',
+      name: 'q',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      spellcheck: 'false',
+      enterkeyhint: 'search',
+      placeholder: t('archive.searchPlaceholder'),
+      disabled: true,
+      'aria-controls': 'archive-results'
+    });
+    clearButton = el('button', {
+      class: 'archive-search__clear',
+      type: 'button',
+      text: '×',
+      'aria-label': t('archive.clear'),
+      hidden: true
+    });
+    var form = el('form', {
+      class: 'archive-search',
+      onSubmit: function (event) {
+        event.preventDefault();
+        runSearch(true);
+        input.focus();
+      }
+    }, [
+      el('label', { class: 'visually-hidden', for: 'archive-search', text: t('archive.searchLabel') }),
+      icon('search', 'archive-search__icon'),
+      input,
+      clearButton
+    ]);
+    var searchRegion = el('search', {
+      class: 'archive-search-region',
+      'aria-label': t('archive.searchLabel')
+    }, [form]);
+    page.appendChild(el('div', { class: 'archive-toolbar' }, [searchRegion]));
+
+    status = el('p', {
+      class: 'archive-status',
+      role: 'status',
+      'aria-live': 'polite',
+      text: t('archive.loading')
+    });
+    initial = el('p', { class: 'archive-initial', text: t('archive.initial'), hidden: true });
+    empty = el('p', { class: 'archive-empty', text: t('archive.empty'), hidden: true });
+    resultList = el('ol', {
+      class: 'archive-results',
+      id: 'archive-results',
+      'aria-labelledby': 'archive-results-title'
+    });
+    loadMore = el('button', {
+      class: 'archive-more',
+      type: 'button',
+      text: t('archive.loadMore'),
+      hidden: true
+    });
+    var resultsSection = el('section', {
+      class: 'archive-results-section',
+      'aria-labelledby': 'archive-results-title'
+    }, [
+      el('div', { class: 'archive-results-head' }, [
+        el('h2', { class: 'visually-hidden', id: 'archive-results-title', text: t('archive.resultsTitle') }),
+        status
+      ]),
+      initial,
+      initial,
+      empty,
+      resultList,
+      loadMore
+    ]);
+    page.appendChild(resultsSection);
+
+    function textFor(value, fallbackKey) {
+      var text = value == null ? '' : String(value);
+      if (!text) return t(fallbackKey);
+      return text.replace(/\\n/g, '\n');
+    }
+
+    function setReady() {
+      if (destroyed) return;
+      data = window.SF_ARCHIVE;
+      if (!data || !Array.isArray(data.entries)) {
+        status.textContent = t('archive.error');
+        status.classList.add('is-error');
+        return;
+      }
+      input.disabled = false;
+      initial.hidden = false;
+      status.textContent = '';
+    }
+
+    function createResult(match) {
+      var entry = match.entry;
+      var sourceIsEnglish = direction === 'en-zh';
+      var source = entry[sourceIsEnglish ? 'en' : 'zh'];
+      var target = entry[sourceIsEnglish ? 'zh' : 'en'];
+      var sourceLang = sourceIsEnglish ? 'en' : 'zh-CN';
+      var targetLang = sourceIsEnglish ? 'zh-CN' : 'en';
+      var targetText = target ? textFor(target, 'archive.translationMissing') : t('archive.translationMissing');
+      return el('li', { class: 'archive-result' }, [
+        el('div', { class: 'archive-result__block archive-result__block--source' }, [
+          el('span', { class: 'archive-result__label', text: t('archive.source') }),
+          el('p', { class: 'archive-result__text', lang: sourceLang, text: textFor(source, 'archive.translationMissing') })
+        ]),
+        el('div', { class: 'archive-result__block archive-result__block--key' }, [
+          el('span', { class: 'archive-result__label', text: t('archive.key') }),
+          el('code', { class: 'archive-result__key', text: entry.key })
+        ]),
+        el('div', { class: 'archive-result__block archive-result__block--translation' }, [
+          el('span', { class: 'archive-result__label', text: t('archive.translation') }),
+          el('p', {
+            class: 'archive-result__text' + (target ? '' : ' is-missing'),
+            lang: targetLang,
+            text: targetText
+          })
+        ])
+      ]);
+    }
+
+    function renderResults(result) {
+      clear(resultList);
+      initial.hidden = true;
+      empty.hidden = result.total !== 0;
+      for (var i = 0; i < result.results.length; i++) {
+        resultList.appendChild(createResult(result.results[i]));
+      }
+      total = result.total;
+      status.textContent = t('archive.count', { n: total });
+      loadMore.hidden = result.results.length >= total;
+      clearButton.hidden = input.value.length === 0;
+    }
+
+    function renderIdle() {
+      clear(resultList);
+      total = 0;
+      initial.hidden = false;
+      empty.hidden = true;
+      loadMore.hidden = true;
+      status.textContent = '';
+      clearButton.hidden = true;
+    }
+
+    function detectDirection(value) {
+      return /[\u3400-\u9fff]/.test(value) ? 'zh-en' : 'en-zh';
+    }
+
+    function runSearch(resetLimit) {
+      if (!data || destroyed) return;
+      var query = input.value.trim();
+      if (!query) {
+        renderIdle();
+        return;
+      }
+      direction = detectDirection(query);
+      if (resetLimit) limit = ARCHIVE_PAGE_SIZE;
+      var result = ARCHIVE_SEARCH.search(data.entries, query, direction, limit);
+      renderResults(result);
+    }
+
+    function scheduleSearch() {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        timer = null;
+        runSearch(true);
+      }, 120);
+      clearButton.hidden = input.value.length === 0;
+    }
+
+    var composing = false;
+    input.addEventListener('compositionstart', function () {
+      composing = true;
+    });
+    input.addEventListener('compositionend', function () {
+      composing = false;
+      scheduleSearch();
+    });
+    input.addEventListener('input', function () {
+      if (composing) return;
+      scheduleSearch();
+    });
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        input.value = '';
+        runSearch(true);
+        input.focus();
+      } else if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        if (timer) window.clearTimeout(timer);
+        timer = null;
+        runSearch(true);
+      }
+    });
+    clearButton.addEventListener('click', function () {
+      input.value = '';
+      runSearch(true);
+      input.focus();
+    });
+    loadMore.addEventListener('click', function () {
+      limit += ARCHIVE_PAGE_SIZE;
+      runSearch(false);
+    });
+
+    function finishLoad() {
+      if (destroyed) return;
+      loaderCleanup = null;
+      setReady();
+    }
+
+    if (window.SF_ARCHIVE) {
+      setReady();
+    } else {
+      var script = document.createElement('script');
+      script.src = 'assets/data/archive.js';
+      script.async = true;
+      script.onload = finishLoad;
+      script.onerror = function () {
+        if (destroyed) return;
+        status.textContent = t('archive.error');
+        status.classList.add('is-error');
+      };
+      document.head.appendChild(script);
+      loaderCleanup = function () {
+        script.onload = null;
+        script.onerror = null;
+        if (script.parentNode) script.parentNode.removeChild(script);
+      };
+    }
+
+    state.cleanup = function () {
+      destroyed = true;
+      if (timer) window.clearTimeout(timer);
+      if (loaderCleanup) loaderCleanup();
+    };
+
+    return page;
   }
 
   function renderTemper() {

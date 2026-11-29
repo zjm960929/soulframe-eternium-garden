@@ -16,7 +16,7 @@ const GITHUB = 'https://github.com/zjm960929/soulframe-eternium-garden';
 const EMAIL = 'mailto:zjm960929@outlook.com';
 
 test('release metadata is present', () => {
-  assert.equal(pkg.version, '0.1.5');
+  assert.equal(pkg.version, '0.2.0');
   assert.equal(pkg.private, true);
   assert.equal(pkg.license, 'MIT');
   assert.equal(pkg.engines.node, '>=20');
@@ -92,6 +92,8 @@ test('world state route is live with no legacy alias', () => {
   assert.ok(html.includes('data-route="live"'));
   assert.ok(html.includes('href="#/temper"'));
   assert.ok(html.includes('data-route="temper"'));
+  assert.ok(html.includes('href="#/archive"'));
+  assert.ok(html.includes('data-route="archive"'));
   assert.ok(!html.includes('#/world'));
   assert.ok(!app.includes("'#/world'"));
   assert.ok(!app.includes("page === 'world'"));
@@ -113,6 +115,6 @@ test('layout editor exposes per-module width controls', () => {
 test('README no longer claims the project is unpublished', () => {
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   assert.ok(!readme.includes('尚未发布到 GitHub'));
-  assert.ok(readme.includes('v0.1.5'));
+  assert.ok(readme.includes('v0.2.0'));
   assert.ok(readme.includes('NOTICE.md'));
 });

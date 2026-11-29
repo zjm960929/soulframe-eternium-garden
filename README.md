@@ -4,7 +4,7 @@ English | [中文](README.zh.md)
 
 ![Soulframe Eternium Garden home page](assets/img/readme-home.png)
 
-A bilingual, offline-friendly Soulframe utility hub. Version **v0.1.5** ships the **World State** page at `#/live` (Midrath's clock, weather, Zenith's daily wares, and the Blessed Meeting) and the **Temper Compendium** at `#/temper`.
+A bilingual, offline-friendly Soulframe utility hub. Version **v0.2.0** ships the **World State** page at `#/live` (Midrath's clock, weather, Zenith's daily wares, and the Blessed Meeting), the **Temper Compendium** at `#/temper`, and the **Ancestral Archive** at `#/archive`.
 
 - Live site: <https://zjm960929.github.io/soulframe-eternium-garden/>
 - Source: <https://github.com/zjm960929/soulframe-eternium-garden>
@@ -70,7 +70,7 @@ The repository root is the static site and needs no build step.
 
 ### Home
 
-A centered title, Bilibili / Douyin / GitHub / email icons, and a search box. Search filters the tool cards by name, description, and bilingual keywords. Enter opens the first visible result, Escape clears the query, and `/` focuses the search field. Cards are 184px squares with the icon above the title; the implemented entries are **World State**, **Temper Compendium**, and the non-interactive **More tools in development** placeholder. The hero and search group is vertically centered when space allows and stays fixed while results change; only the page’s own clear button is shown. The footer reads **Powered by DeepSeek & ZJM**.
+A centered title, Bilibili / Douyin / GitHub / email icons, and a search box. Search filters the tool cards by name, description, and bilingual keywords. Enter opens the first visible result, Escape clears the query, and `/` focuses the search field. Cards are 184px squares with the icon above the title; the implemented entries are **World State**, **Temper Compendium**, **Ancestral Archive**, and the non-interactive **More tools in development** placeholder. The hero and search group is vertically centered when space allows and stays fixed while results change; only the page’s own clear button is shown. The footer reads **Powered by DeepSeek & ZJM**.
 
 ### World State
 
@@ -86,6 +86,12 @@ Everything is a pure function of UTC time and changes at 00:00 UTC. Clocks and c
 ![Temper Compendium page](assets/img/readme-temper.png)
 
 The **Temper Compendium** at `#/temper` lists all **42 current Tempers** with their icon, origin frame, Chinese and English names, origin icon, applicable weapon-type icons (labels appear on hover), and the official in-game description text. A filter bar above the cards filters by origin and applicable weapon, with a reset control. The page uses the available screen width with a wider card grid. Temper icons use the current wiki art; all six origin frames (including the universal `ItemBorder`), origin icons, and eight combat-art icons are extracted from the game cache. Descriptions come from the official localization table and the [Soulframe Wiki Tempers page](https://wiki.avakot.org/Tempers).
+
+### Ancestral Archive
+
+![Ancestral Archive page](assets/img/readme-archive.png)
+
+The **Ancestral Archive** at `#/archive` searches the complete Chinese/English localization table extracted with `ee-localization`: **25,281 key/English/Chinese entries**. It detects the input language automatically: Chinese input searches Chinese → English, and English input searches English → Chinese. Search is case-insensitive and supports fragments plus fuzzy subsequence matching; each result shows the matched source text, its key path, and the translation in the other language. Results are ranked by match quality and loaded 100 at a time. The archive data is loaded only when the page is first opened, so it does not delay the home page.
 
 ### Custom module order
 
@@ -125,6 +131,8 @@ Key implementation details:
 
 The Temper Compendium is data-driven from `assets/data/tempers.js`, with names and descriptions from the wiki and official localization. It is a static reference page.
 
+The Ancestral Archive is data-driven from `assets/data/archive.js`, regenerated with `ee-localization` on 2026-11-29. The table keeps the extracted key path, English source, and Chinese source for every entry; rows without a translation on one side show **No corresponding text** instead of inventing a translation.
+
 ### Cross-check against the live wiki
 
 On 2026-11-25 at 00:45 UTC, the wiki's `mw.midrathSky` runtime and the local implementation were compared at the same `serverNowMs`:
@@ -162,12 +170,9 @@ python scripts/build-data.py --tsv /path/to/Soulframe_zh_en.tsv
 - **Times depend on the device clock**: a wrong system clock directly changes the predictions.
 - **Weather names are community names**: the game exposes only preset IDs; display names such as `Clear Skies` come from the wiki.
 - **Meeting rotation has no predictable data before 2026-07-23**.
-- **Some Temper values are uncertain**: the wiki marks several values as unknown, partial, approximate, or assumed; the Temper page shows that confidence instead of inventing numbers.
 - **Two Temper descriptions lack official Chinese text**: `Bypass` and `Unnerving Blow` show the English source and a `Source text` badge; names and all other descriptions use the official localization.
-- **Temper data is a wiki snapshot** (2026-11-27); a future game update may change values before the data file is refreshed.
-- **Some Temper values are uncertain**: the wiki marks several values as unknown, partial, approximate, or assumed; the Temper page shows that confidence instead of inventing numbers.
-- **Two Temper descriptions lack official Chinese text**: `Bypass` and `Unnerving Blow` show the English source and a `Source text` badge; names and all other descriptions use the official localization.
-- **Temper data is a wiki snapshot** (2026-11-27); a future game update may change values before the data file is refreshed.
+- **Temper data is a wiki/localization snapshot** (2026-11-27); a future game update may change names or descriptions before the data file is refreshed.
+- **Archive data is a localization snapshot** (2026-11-29); rows where one language is empty are still listed but show **No corresponding text**. Untranslated entries are not machine-translated.
 
 ## Guide corrections
 
@@ -246,4 +251,4 @@ MIT covers the source code only. Soulframe game names, data, portraits, and othe
 
 ## Version
 
-Current version: **0.1.5**. See [CHANGELOG.md](CHANGELOG.md) for the release history.
+Current version: **0.2.0**. See [CHANGELOG.md](CHANGELOG.md) for the release history.

@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.2.0 - 2026-11-29
+
+### Added
+
+- Ancestral Archive at `#/archive`, a bilingual Chinese/English localization search built from the complete `ee-localization` table.
+- Automatic Chinese/English source detection, fuzzy matching, ranked results, and 100-at-a-time loading.
+
+### Changed
+
+- Home now includes the Ancestral Archive card and the home grid fits four 184px cards in one row on wide screens.
+
 ## 0.1.5 - 2026-11-27
 
 ### Fixed
