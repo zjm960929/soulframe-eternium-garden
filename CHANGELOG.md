@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Fixed
+
+- Zenith's daily wares now match Preludes 17.5: Faider's Crook (caster, store index 5), Fletchnockt-X (ranged, index 4) and Vylleis-I (melee, index 40) are in the pools at their in-game store positions; `Nazilk-Urytes-III` is corrected to `Nasilk-Urytes-III` with its official Chinese name and Arc price. New pool sizes: 7 / 5 / 44.
+- Arc prices for the three new weapons and Nasilk-Urytes-III come from the client's `PremiumPrice` field.
+
 ## 0.3.1 - 2026-12-17
 
 ### Changed

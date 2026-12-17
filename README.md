@@ -164,13 +164,13 @@ python scripts/build-data.py --tsv /path/to/Soulframe_zh_en.tsv
 ```
 
 - Weapon and character names prefer the official Simplified Chinese; the Chinese UI also shows the English name.
-- `Nazilk-Urytes-III` has no entry in the current official Simplified Chinese text. The UI keeps the English name and marks it `待译` instead of inventing a translation.
+- Every Zenith weapon now has an official Simplified Chinese name and an Arc price (the old `Nazilk-Urytes-III` spelling is corrected to `Nasilk-Urytes-III`, 纳丝克-乌里特斯-III).
 
 ## Known limitations
 
 - **The three specific meeting Graces cannot be predicted**: they are randomized by the server and can change on relogin. The tool shows only the daily character.
 - **Zenith Temper attributes cannot be predicted**: Temper is randomized separately by the game.
-- **`Nazilk-Urytes-III` has no price**: the wiki's `Module:Data/Vendors` has no row for it; the UI shows a missing-price state.
+- **Zenith pool data is a client snapshot** (Preludes 17.5, 2026-12-16): the in-game store order must be updated by hand whenever a weapon is added.
 - **Times depend on the device clock**: a wrong system clock directly changes the predictions.
 - **Weather names are community names**: the game exposes only preset IDs; display names such as `Clear Skies` come from the wiki.
 - **Meeting rotation has no predictable data before 2026-07-23**.
@@ -182,11 +182,25 @@ python scripts/build-data.py --tsv /path/to/Soulframe_zh_en.tsv
 
 Compared with `Soulframe世界状态推算_复刻指南.md`, the wiki source, and the live API, the following issues were found and corrected:
 
-1. **The melee pool has 43 entries, not 42**. The guide's list contains 43 items (matching `Module:ZenithShop`), while its comment says 42.
+1. **The melee pool had 43 entries, not 42** at the time of the guide. The guide's list contains 43 items (matching `Module:ZenithShop`), while its comment says 42. Preludes 17.5 later added Vylleis-I, making it 44.
 2. **The Python reference anchor is off by one**. The guide uses `if dayNum < 20656` and labels it 2026-07-23, but the UTC day number for 2026-07-23 is **20657**; that condition would incorrectly reject 07-23. The JavaScript `Date.UTC(2026, 6, 23) / 86400000` is correct.
 3. **The weather snippet is incomplete**. The guide only includes `simplex`; `gradient`, `corner`, `perm`, and the 256-entry `PERM` table are in `Gadget-MidrathSky.js` and are ported here.
 4. **The official API is not completely empty**. `https://api.soulframe.com/cdn/worldState.php` still returns `Time`, `Conquests`, `Descents`, and `WorldSeed`, but weather, Zenith wares, and the meeting character are not included. The local-prediction conclusion is unchanged; this project does not depend on that API.
-5. **`Nazilk-Urytes-III` has no price data**. The guide mentions `Module:Data/Vendors`, but that table has no row for this weapon; the UI treats it as missing.
+5. **`Nazilk-Urytes-III` was a misspelling**. The official English name is `Nasilk-Urytes-III`; it now has an Arc price (135) and an official Chinese name.
+
+## Preludes 17.5 (2026-12-16) — Zenith pool update
+
+The Thawtide update added one weapon to each Zenith pool. They are inserted at the in-game **store position** (the order comes from the client's `ProductsManifest` `StoreItems` list), not appended arbitrarily:
+
+| slot | added | store index | Arc price (client `PremiumPrice`) |
+|---|---|---|---|
+| caster | Faider's Crook (老父的弯刀) | 5 (before The Erstroot) | 220 |
+| ranged | Fletchnockt-X (锋羽-X) | 4 (last) | 240 |
+| melee | Vylleis-I (维莱斯-I) | 40 (before Orst-III) | 150 |
+
+`Nazilk-Urytes-III` → `Nasilk-Urytes-III` (index 25) is a spelling fix, now with Chinese name and price 135. New pool sizes: caster 7, ranged 5, melee 44.
+
+Because the shuffle consumes the pool length and order, **every day's prediction changes** once the lists change: e.g. 2026-12-17 becomes `Fletchnockt-X, Stultin, Goody's Edge, Basker's Wrest` (the old lists predicted `Maestro, Needleseye, Ilverac, The Erstroot`). Arc prices of the new weapons use the client `PremiumPrice` field, which equals the wiki price for every older weapon.
 
 ## Project structure
 

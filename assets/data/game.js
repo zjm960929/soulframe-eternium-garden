@@ -17,13 +17,15 @@
       "Odiac",
       "Silistavf",
       "Gystalt",
+      "Faider's Crook",
       "The Erstroot"
     ],
     "ranged": [
       "Skílter",
       "Maestro",
       "Blitzel",
-      "Avex"
+      "Avex",
+      "Fletchnockt-X"
     ],
     "melee": [
       "Goody's Edge",
@@ -51,7 +53,7 @@
       "Navalha",
       "Unsula",
       "Dhrullai",
-      "Nazilk-Urytes-III",
+      "Nasilk-Urytes-III",
       "Rivt-II",
       "Sollos-I",
       "Clivers",
@@ -66,6 +68,7 @@
       "Wreath",
       "Fulkrom",
       "Veilk",
+      "Vylleis-I",
       "Orst-III",
       "Vrusht-IX",
       "Vasp-IV"
@@ -97,6 +100,11 @@
       "price": 220,
       "slot": "caster"
     },
+    "Faider's Crook": {
+      "zh": "老父的弯刀",
+      "price": 220,
+      "slot": "caster"
+    },
     "The Erstroot": {
       "zh": "初根",
       "price": 220,
@@ -119,6 +127,11 @@
     },
     "Avex": {
       "zh": "裂星",
+      "price": 240,
+      "slot": "ranged"
+    },
+    "Fletchnockt-X": {
+      "zh": "锋羽-X",
       "price": 240,
       "slot": "ranged"
     },
@@ -247,9 +260,9 @@
       "price": 145,
       "slot": "melee"
     },
-    "Nazilk-Urytes-III": {
-      "zh": null,
-      "price": null,
+    "Nasilk-Urytes-III": {
+      "zh": "纳丝克-乌里特斯-III",
+      "price": 135,
       "slot": "melee"
     },
     "Rivt-II": {
@@ -319,6 +332,11 @@
     },
     "Veilk": {
       "zh": "维尔克",
+      "price": 150,
+      "slot": "melee"
+    },
+    "Vylleis-I": {
+      "zh": "维莱斯-I",
       "price": 150,
       "slot": "melee"
     },

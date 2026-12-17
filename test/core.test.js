@@ -10,11 +10,11 @@ function dayOf(year, month, day) {
   return Math.floor(Date.UTC(year, month - 1, day) / core.DAY_MS);
 }
 
-test('data pools match the wiki store lists', () => {
-  assert.equal(data.zenith.caster.length, 6);
-  assert.equal(data.zenith.ranged.length, 4);
-  assert.equal(data.zenith.melee.length, 43);
-  assert.equal(Object.keys(data.weapons).length, 53);
+test('data pools match the client store lists (Preludes 17.5)', () => {
+  assert.equal(data.zenith.caster.length, 7);
+  assert.equal(data.zenith.ranged.length, 5);
+  assert.equal(data.zenith.melee.length, 44);
+  assert.equal(Object.keys(data.weapons).length, 56);
 
   const names = data.zenith.caster.concat(data.zenith.ranged, data.zenith.melee);
   assert.equal(new Set(names).size, names.length, 'pool names must be unique');
@@ -23,15 +23,23 @@ test('data pools match the wiki store lists', () => {
   }
 });
 
-test('only Nazilk-Urytes-III lacks a localized name and price', () => {
+test('every Zenith weapon has a localized name and price', () => {
   const missingName = [];
   const missingPrice = [];
   for (const [name, record] of Object.entries(data.weapons)) {
     if (!record.zh) missingName.push(name);
     if (record.price == null) missingPrice.push(name);
   }
-  assert.deepEqual(missingName, ['Nazilk-Urytes-III']);
-  assert.deepEqual(missingPrice, ['Nazilk-Urytes-III']);
+  assert.deepEqual(missingName, []);
+  assert.deepEqual(missingPrice, []);
+});
+
+test('Preludes 17.5 Thawtide weapons sit at their in-game store positions', () => {
+  assert.equal(data.zenith.caster.indexOf("Faider's Crook"), 5);
+  assert.equal(data.zenith.ranged.indexOf('Fletchnockt-X'), 4);
+  assert.equal(data.zenith.melee.indexOf('Vylleis-I'), 40);
+  assert.equal(data.zenith.melee.indexOf('Nasilk-Urytes-III'), 25);
+  assert.equal(data.zenith.melee.includes('Nazilk-Urytes-III'), false);
 });
 
 test('meeting weights add up to 7.2 (within float32 noise)', () => {
@@ -39,12 +47,12 @@ test('meeting weights add up to 7.2 (within float32 noise)', () => {
   assert.ok(Math.abs(total - 7.2) < 1e-6, `weights sum to ${total}`);
 });
 
-test('Zenith anchors match the in-game / wiki examples', () => {
+test('Zenith anchors match the reconstructed client pools', () => {
   const cases = [
-    [[2026, 11, 13], ['Blitzel', 'Stultin', 'Orst-III', "Basker's Wrest"]],
-    [[2026, 11, 24], ['Avex', 'Clivers', 'Ilverac', 'Silistavf']],
-    [[2026, 11, 25], ['Maestro', 'Rostrum', "Marrow's Bane", 'Gystalt']],
-    [[2026, 11, 26], ['Blitzel', 'Wreath', 'Creance', "Basker's Wrest"]],
+    [[2026, 11, 13], ['Avex', 'Veilk', 'Navalha', 'Seathorn']],
+    [[2026, 11, 24], ['Avex', 'Veilk', 'Falx', "Faider's Crook"]],
+    [[2026, 11, 25], ['Avex', 'Farilwyd', 'Ilverac', 'Silistavf']],
+    [[2026, 11, 26], ['Avex', 'Dhrullai', 'Witan', 'Seathorn']],
   ];
   for (const [[y, m, d], expected] of cases) {
     const offers = core.zenithForDay(dayOf(y, m, d));
@@ -56,7 +64,7 @@ test('Zenith anchors match the in-game / wiki examples', () => {
 test('Zenith does not reset the LCG between pools', () => {
   // A per-pool reset would produce a different list for this anchor.
   const offers = core.zenithForDay(dayOf(2026, 11, 13)).map((offer) => offer.name);
-  assert.deepEqual(offers, ['Blitzel', 'Stultin', 'Orst-III', "Basker's Wrest"]);
+  assert.deepEqual(offers, ['Avex', 'Veilk', 'Navalha', 'Seathorn']);
 });
 
 test('Blessed Meeting anchors and the pre-anchor gate', () => {

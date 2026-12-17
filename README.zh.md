@@ -169,13 +169,13 @@ python scripts/build-data.py --tsv /path/to/Soulframe_zh_en.tsv
 ```
 
 - 武器名、角色名优先使用官方简中；中文界面同时显示英文原名。
-- `Nazilk-Urytes-III` 在当前官方简中文本中没有条目，界面保留英文并标「待译」，不自行音译。
+- 泽尼斯全部武器现在都有官方简中名与弧光币价格（旧拼写 `Nazilk-Urytes-III` 已更正为 `Nasilk-Urytes-III`，纳丝克-乌里特斯-III）。
 
 ## 已知限制
 
 - **受祝福的会面的 3 个具体祝福无法推算**：由服务器随机，重新登录可刷新选项。工具只显示每日角色。
 - **淬炼属性（Temper）无法推算**：泽尼斯武器的 Temper 由游戏另行随机。
-- **Nazilk-Urytes-III 缺少价格**：wiki 的 `Module:Data/Vendors` 尚无该武器的价格行，界面显示「价格待补」。
+- **泽尼斯池数据是客户端快照**（Preludes 17.5，2026-12-16）：每当加入新武器，需要按游戏内商店顺序手工更新列表。
 - **时间以设备时钟为准**：设备时间偏差会直接影响推算结果。
 - **天气名称为社区命名**：游戏内只暴露 preset id，`Clear Skies` 等显示名来自 wiki。
 - 会面轮换在 2026-07-23 之前没有可推算的数据。
@@ -190,11 +190,25 @@ python scripts/build-data.py --tsv /path/to/Soulframe_zh_en.tsv
 
 对照 `Soulframe世界状态推算_复刻指南.md` 与 wiki 源码 / 实机 API，确认并修正了以下问题：
 
-1. **近战池是 43 把，不是 42 把**。指南中的列表实际有 43 项（`Module:ZenithShop` 同样为 43 项），注释里的「42 把」是错的。
+1. **近战池当时是 43 把，不是 42 把**。指南中的列表实际有 43 项（`Module:ZenithShop` 同样为 43 项），注释里的「42 把」是错的。Preludes 17.5 加入 Vylleis-I 后变为 44 把。
 2. **Python 参考实现的锚点日号差 1**。指南写 `if dayNum < 20656` 并注释为 2026-07-23，但 2026-07-23 的 UTC day number 是 **20657**；该写法会把 07-23 判为「无数据」。JS 版的 `Date.UTC(2026, 6, 23) / 86400000` 是正确的。
 3. **天气代码片段不完整**。指南只给了 `simplex`，缺少 `gradient`、`corner`、`perm` 与 256 项 `PERM` 表；这些都在 `Gadget-MidrathSky.js` 中，已按原文移植。
 4. **官方 API 不是完全空壳**。`https://api.soulframe.com/cdn/worldState.php` 仍返回 `Time`、`Conquests`、`Descents`、`WorldSeed` 等字段；但天气、泽尼斯商品、会面角色确实不在其中，所以「本地推算」的结论不变。本项目不依赖该 API。
-5. **Nazilk-Urytes-III 没有价格数据**。指南只提到价格来自 `Module:Data/Vendors`，但该表没有这把武器的行；工具按缺失处理。
+5. **`Nazilk-Urytes-III` 是拼写错误**。官方英文名是 `Nasilk-Urytes-III`，现在有官方简中名与弧光币价格（135）。
+
+## Preludes 17.5（2026-12-16）——泽尼斯池更新
+
+雪融节更新给泽尼斯的每个池各加了一把武器，插在**游戏内商店位置**（顺序来自客户端 `ProductsManifest` 的 `StoreItems`），不是随意追加：
+
+| 池 | 新增 | 商店序位 | 弧光币价格（客户端 `PremiumPrice`） |
+|---|---|---|---|
+| 法器 | Faider's Crook（老父的弯刀） | 5（The Erstroot 之前） | 220 |
+| 弓 | Fletchnockt-X（锋羽-X） | 4（末尾） | 240 |
+| 近战 | Vylleis-I（维莱斯-I） | 40（Orst-III 之前） | 150 |
+
+`Nazilk-Urytes-III` → `Nasilk-Urytes-III`（第 25 位）是拼写更正，现在有官方简中与价格 135。新的池大小：法器 7、弓 5、近战 44。
+
+洗牌会用到池的长度与顺序，所以**一旦列表变动，每天的预测都会变**：例如 2026-12-17 变为 `Fletchnockt-X, Stultin, Goody's Edge, Basker's Wrest`（旧列表预测的是 `Maestro, Needleseye, Ilverac, The Erstroot`）。新武器的弧光币价格取自客户端 `PremiumPrice` 字段，旧武器的该字段与 wiki 价格表逐项一致。
 
 ## 工程结构
 

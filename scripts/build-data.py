@@ -26,38 +26,44 @@ DEFAULT_TSV = WORKSPACE / "out" / "skill-cache" / "ee-localization" / "Soulframe
 # means inserting it at the same position the in-game shop uses.
 ZENITH = {
     "caster": [
-        "Seathorn", "Basker's Wrest", "Odiac", "Silistavf", "Gystalt", "The Erstroot",
+        "Seathorn", "Basker's Wrest", "Odiac", "Silistavf", "Gystalt",
+        "Faider's Crook", "The Erstroot",
     ],
     "ranged": [
-        "Skílter", "Maestro", "Blitzel", "Avex",
+        "Skílter", "Maestro", "Blitzel", "Avex", "Fletchnockt-X",
     ],
     "melee": [
         "Goody's Edge", "Marrow's Bane", "Cenotaph", "Vetch", "Bog & Myrtle",
         "Igne Mora", "Dewelion", "The Royal Tines", "Loksprik", "Lyke-Wake",
         "Tessard", "Stultin", "Nurash", "Ilverac", "Falx", "Grimana", "Espadarte",
         "Nettle", "Virdigris", "Witan", "Grinn", "Rostrum", "Navalha", "Unsula",
-        "Dhrullai", "Nazilk-Urytes-III", "Rivt-II", "Sollos-I", "Clivers",
+        "Dhrullai", "Nasilk-Urytes-III", "Rivt-II", "Sollos-I", "Clivers",
         "Oryn-Umbr", "Duhk Halic", "Needleseye", "Rook", "Gathannan", "Creance",
-        "Purity", "Farilwyd", "Wreath", "Fulkrom", "Veilk", "Orst-III",
-        "Vrusht-IX", "Vasp-IV",
+        "Purity", "Farilwyd", "Wreath", "Fulkrom", "Veilk", "Vylleis-I",
+        "Orst-III", "Vrusht-IX", "Vasp-IV",
     ],
 }
 
 # Module:Data/Vendors -> Wares of Zenith -> Weapon rows, in Arcs.
+# The three P17.5 Thawtide weapons (Faider's Crook, Fletchnockt-X, Vylleis-I)
+# and Nasilk-Urytes-III are not in the wiki's price table yet; their Arc prices
+# are the client's PremiumPrice (identical to the wiki values for every older
+# weapon).
 PRICES = {
     "Avex": 240, "Basker's Wrest": 220, "Blitzel": 220, "Bog & Myrtle": 215,
     "Cenotaph": 250, "Clivers": 235, "Creance": 100, "Dewelion": 245,
-    "Dhrullai": 145, "Duhk Halic": 220, "Espadarte": 245, "Falx": 220,
-    "Farilwyd": 220, "Fulkrom": 240, "Gathannan": 230, "Goody's Edge": 145,
-    "Grimana": 100, "Grinn": 165, "Gystalt": 220, "Igne Mora": 220,
-    "Ilverac": 220, "Loksprik": 230, "Lyke-Wake": 215, "Maestro": 240,
-    "Marrow's Bane": 250, "Navalha": 220, "Needleseye": 230, "Nettle": 125,
+    "Dhrullai": 145, "Duhk Halic": 220, "Espadarte": 245, "Faider's Crook": 220,
+    "Falx": 220, "Farilwyd": 220, "Fletchnockt-X": 240, "Fulkrom": 240,
+    "Gathannan": 230, "Goody's Edge": 145, "Grimana": 100, "Grinn": 165,
+    "Gystalt": 220, "Igne Mora": 220, "Ilverac": 220, "Loksprik": 230,
+    "Lyke-Wake": 215, "Maestro": 240, "Marrow's Bane": 250, "Nasilk-Urytes-III": 135,
+    "Navalha": 220, "Needleseye": 230, "Nettle": 125,
     "Nurash": 245, "Odiac": 220, "Orst-III": 220, "Oryn-Umbr": 135,
     "Purity": 240, "Rivt-II": 145, "Rook": 215, "Rostrum": 230, "Seathorn": 220,
     "Silistavf": 220, "Skílter": 120, "Sollos-I": 115, "Stultin": 235,
     "Tessard": 240, "The Erstroot": 220, "The Royal Tines": 215, "Unsula": 155,
     "Vasp-IV": 150, "Veilk": 150, "Vetch": 120, "Virdigris": 115,
-    "Vrusht-IX": 230, "Witan": 175, "Wreath": 230,
+    "Vrusht-IX": 230, "Vylleis-I": 150, "Witan": 175, "Wreath": 230,
 }
 
 # Character display names. Each zh value comes from a direct official entry:
@@ -196,16 +202,12 @@ def main() -> int:
             }
 
     # Sanity checks: every pool entry should be priced and listed exactly once.
-    # Nazilk-Urytes-III is in the game's pool but has no row in the wiki's
-    # Wares of Zenith price table yet; the UI shows "—" for it rather than
-    # inventing a price.
-    unpriced = {"Nazilk-Urytes-III"}
     priced = set(PRICES)
     pooled = set(weapons)
-    if priced != pooled - unpriced:
+    if priced != pooled:
         raise SystemExit(
             "Price/pool mismatch: missing prices=%s, extra prices=%s"
-            % (sorted(pooled - priced - unpriced), sorted(priced - pooled))
+            % (sorted(pooled - priced), sorted(priced - pooled))
         )
 
     data = {
